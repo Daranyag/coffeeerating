@@ -1,0 +1,413 @@
+/* Coffee-themed color tokens */
+:root {
+  --bg-cream: #faf5ef;
+  --bg-beige: #f1e6d8;
+  --surface-card: #fffdf9;
+  --surface-leader: #fff8eb;
+  --espresso: #2c1810;
+  --roast: #5c3a21;
+  --roast-hover: #432815;
+  --caramel: #c8832b;
+  --caramel-soft: #f5dfb8;
+  --muted-bean: #7a5c47;
+  --border-latte: #e2d1bc;
+  --error-bg: #fdeceb;
+  --error-border: #d9534f;
+  --error-text: #7a1f1d;
+  --shadow-soft: 0 8px 24px rgba(44, 24, 16, 0.08);
+  --shadow-hover: 0 12px 28px rgba(44, 24, 16, 0.14);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-pill: 9999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvb;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at top right, #f6ece0 0%, var(--bg-cream) 55%);
+  color: var(--espresso);
+  line-height: 1.5;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Header */
+.site-header {
+  background: linear-gradient(135deg, var(--espresso) 0%, var(--roast) 100%);
+  color: var(--bg-cream);
+  padding-block: 1.5rem;
+  padding-inline: 1.25rem;
+  box-shadow: 0 4px 16px rgba(44, 24, 16, 0.18);
+}
+
+.header-inner {
+  max-inline-size: 1080px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.brand-icon {
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0.2rem 0 0;
+  color: #e7d6c4;
+  font-size: 0.95rem;
+}
+
+.total-votes-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 253, 249, 0.14);
+  border: 1px solid rgba(255, 253, 249, 0.25);
+  padding-block: 0.5rem;
+  padding-inline: 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+}
+
+/* Main Layout */
+.container {
+  flex: 1;
+  inline-size: 100%;
+  max-inline-size: 1080px;
+  margin-inline: auto;
+  padding-block: 2rem;
+  padding-inline: 1.25rem;
+  display: grid;
+  gap: 2.5rem;
+}
+
+.section-header {
+  margin-block-end: 1.25rem;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--espresso);
+}
+
+.section-note {
+  margin: 0.25rem 0 0;
+  color: var(--muted-bean);
+  font-size: 0.92rem;
+}
+
+/* Error Banner */
+.error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: var(--error-bg);
+  border: 1px solid var(--error-border);
+  color: var(--error-text);
+  padding-block: 0.85rem;
+  padding-inline: 1.1rem;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+}
+
+.error-banner[hidden] {
+  display: none;
+}
+
+.dismiss-btn {
+  background: transparent;
+  border: none;
+  color: var(--error-text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+
+.dismiss-btn:hover {
+  background: rgba(122, 31, 29, 0.1);
+}
+
+/* Responsive Coffee Card Grid */
+.coffee-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Semantic Card Component */
+.coffee-card {
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.85rem;
+  background-color: var(--surface-card);
+  border: 2px solid var(--border-latte);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.coffee-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Highlight leaders without changing border width or padding */
+.coffee-card.is-leader {
+  background: linear-gradient(180deg, var(--surface-leader) 0%, var(--surface-card) 100%);
+  border-color: var(--caramel);
+  box-shadow: 0 10px 26px rgba(200, 131, 43, 0.22);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.coffee-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.coffee-emoji {
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.coffee-name {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--espresso);
+}
+
+.leader-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background-color: var(--caramel-soft);
+  color: #6b3f07;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.vote-stats {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding-block: 0.5rem;
+  padding-inline: 0.75rem;
+  background-color: var(--bg-beige);
+  border-radius: var(--radius-md);
+}
+
+.vote-count {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--roast);
+  font-variant-numeric: tabular-nums;
+}
+
+.vote-label {
+  font-size: 0.9rem;
+  color: var(--muted-bean);
+  font-weight: 600;
+}
+
+.card-footer {
+  display: flex;
+}
+
+.vote-btn {
+  inline-size: 100%;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--roast) 0%, var(--espresso) 100%);
+  color: #fffdf9;
+  font-size: 0.98rem;
+  font-weight: 700;
+  padding-block: 0.75rem;
+  padding-inline: 1.15rem;
+  cursor: pointer;
+  transition: transform 120ms ease, filter 140ms ease, opacity 140ms ease;
+}
+
+.vote-btn:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.vote-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.vote-btn:focus-visible {
+  outline: 3px solid var(--caramel);
+  outline-offset: 2px;
+}
+
+.vote-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Leaderboard Section */
+.leaderboard-section {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-latte);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.leaderboard-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.leaderboard-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding-block: 0.85rem;
+  padding-inline: 1rem;
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-latte);
+  border-radius: var(--radius-md);
+}
+
+.leaderboard-row.is-leader {
+  background-color: var(--surface-leader);
+  border-color: var(--caramel);
+}
+
+.rank-badge {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 2.2rem;
+  block-size: 2.2rem;
+  border-radius: 50%;
+  background-color: var(--bg-beige);
+  color: var(--roast);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.leaderboard-row.is-leader .rank-badge {
+  background-color: var(--caramel-soft);
+  color: #6b3f07;
+}
+
+.leaderboard-info {
+  min-inline-size: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.leaderboard-name-line {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.progress-track {
+  inline-size: 100%;
+  block-size: 7px;
+  background-color: var(--bg-beige);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.progress-fill {
+  block-size: 100%;
+  background: linear-gradient(90deg, var(--roast) 0%, var(--caramel) 100%);
+  border-radius: var(--radius-pill);
+  transition: inline-size 240ms ease;
+}
+
+.leaderboard-votes {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--roast);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  padding-block: 1.25rem;
+  padding-inline: 1rem;
+  color: var(--muted-bean);
+  font-size: 0.88rem;
+  border-top: 1px solid var(--border-latte);
+  background-color: var(--bg-beige);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* Responsive tweaks for smaller screens */
+@media (max-width: 600px) {
+  .container {
+    padding-block: 1.25rem;
+    gap: 1.75rem;
+  }
+
+  .leaderboard-section {
+    padding: 1.1rem;
+  }
+
+  .leaderboard-row {
+    padding-inline: 0.75rem;
+    gap: 0.65rem;
+  }
+}
